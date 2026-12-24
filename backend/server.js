@@ -57,6 +57,19 @@ app.post("/api/login", (req, res) => {
   });
 });
 
+
+app.get("/", (req, res) => {
+  res.send("WRKflow API is running");
+});
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Backend server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
+
 app.listen(PORT, () => {
   console.log(`Backend server running at http://localhost:${PORT}`);
 });

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 function Login({ onLogin }) {
   const navigate = useNavigate();
 
@@ -40,7 +42,7 @@ function Login({ onLogin }) {
 
     setLoading(true);
     try {
-      const response = await axios.post("http://localhost:5000/api/login", {
+      const response = await axios.post(`${API_URL}/api/login`, {
         email: email.trim(),
         password,
       });
@@ -124,6 +126,7 @@ function Login({ onLogin }) {
       </section>
     </main>
   );
+
 }
 
 export default Login;
